@@ -4,4 +4,8 @@ In this main folder you will find (1) my "cheatsheet" of useful code if you forg
 
 In the PracticeRNA-seq folder you will find script related to our first practice Daphnia dataset. They are numbered in the order we will use them. 
 
+I follow this convention to allow you to easily change important sections of the code to work for you - 
+
+The notation <something> in a script means replace the example with your information, for example your home directory path. **When you do this replace the entire thing  (including the < and >). **
+
 This Github will continue to be populated as we continue in the course
