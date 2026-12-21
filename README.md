@@ -6,6 +6,6 @@ In the PracticeRNA-seq folder you will find script related to our first practice
 
 I follow this convention to allow you to easily change important sections of the code to work for you - 
 
-The notation <something> in a script means replace the example with your information, for example your home directory path. **When you do this replace the entire thing  (including the < and >). **
+The notation [example] in a script means replace the example with your specific information, for example your home directory path. **When you do this replace the entire thing  (including the [ and ]). **
 
 This Github will continue to be populated as we continue in the course
