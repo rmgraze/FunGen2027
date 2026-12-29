@@ -15,7 +15,7 @@
 ## Stringtie  Counting reads  Input: sorted .bam file
 ##                            Output:  Directories of counts files for Ballgown (R program for DGE)
 ##              prepDE.py3    Python script to create a counts matrics from the Stringtie output.  Inputs: Directory from Stringtie
-##                                                                                                Output:  .csv files of counts matrix
+##                                                                                                 Output:  .csv files of counts matrix
 ## For running the script on the Alabama Super Computer.
 ##  For more information: https://hpcdocs.asc.edu/content/slurm-queue-system
 ##  After you have this script in your home directory and you have made it executable using  "chmod +x [script name]", 
@@ -48,21 +48,23 @@ set -x
 
 ##########  Define variables and make directories
 ## Replace the numbers in the brackets with Your specific information
-  ## make variable for your ASC ID so the directories are automatically made in YOUR directory
-  ## Replace the [#] with paths to define these variable
+## make variable for your ASC ID so the directories are automatically made in YOUR directory
+## Replace the [#] with paths to define these variable
+
 MyID=aubrmg001          ## Example: MyID=aubrmg001
 
-WD=/scratch/$MyID/PracticeRNAseq                      ## Example:/scratch/$MyID/PracticeRNAseq  
-CD=/scratch/$MyID/PracticeRNAseq/CleanData             ## Example:/scratch/$MyID/PracticeRNAseq/CleanData   #   *** This is where the cleaned paired files are located from the last script
-REFD=/scratch/$MyID/PracticeRNAseq/DaphniaRefGenome    ## Example:/scratch/$MyID/PracticeRNAseq/DaphniaRefGenome    # this directory contains the indexed reference genome for Daphnia
-MAPD=/scratch/$MyID/PracticeRNAseq/Map_HiSat2           ## Example:/scratch/$MyID/PracticeRNAseq/Map_HiSat2      #
-COUNTSD=/scratch/$MyID/PracticeRNAseq/Counts_StringTie       ## Example:/scratch/$MyID/PracticeRNAseq/Counts_StringTie
+WD=/scratch/$MyID/PracticeRNAseq                        ## Example:/scratch/$MyID/PracticeRNAseq  
+CD=/scratch/$MyID/PracticeRNAseq/CleanData              ## Example:/scratch/$MyID/PracticeRNAseq/CleanData   *** This is where the cleaned paired files are located from the last script
+REFD=/scratch/$MyID/PracticeRNAseq/DaphniaRefGenome     ## Example:/scratch/$MyID/PracticeRNAseq/DaphniaRefGenome    *** this directory contains the indexed reference genome for Daphnia
+MAPD=/scratch/$MyID/PracticeRNAseq/Map_HiSat2           ## Example:/scratch/$MyID/PracticeRNAseq/Map_HiSat2
+COUNTSD=/scratch/$MyID/PracticeRNAseq/Counts_StringTie  ## Example:/scratch/$MyID/PracticeRNAseq/Counts_StringTie
 RESULTSD=/home/$MyID/PracticeRNAseq/Counts_H_S          ## Example:/home/aubtss/PracticeRNAseq/Counts_H_S
 
-REF=DaphniaPulex_RefGenome_PA42_v3.0                   ## This is what the "easy name" will be for the genome reference
+REF=DaphniaPulex_RefGenome_PA42_v3.0                    ## This is what the "easy name" will be for the genome reference
 
 ## Make the directories and all subdirectories defined by the variables above
 ## CHECK if the parent/child directories exist - if they do REMOVE the -p
+
 mkdir -p $REFD
 mkdir -p $MAPD
 mkdir -p $COUNTSD
@@ -87,7 +89,7 @@ hisat2-build --ss ${REF}.ss --exon ${REF}.exon ${REF}.fasta DpulPA42_index
 # Move to the data directory
 cd ${CD}  #### This is where our clean paired reads are located.
 
-## Create list of fastq files to map.    Example file format of your cleaned reads file names: SRR629651_1_paired.fastq SRR629651_2_paired.fastq
+## Create list of fastq files to map. Example file format of your cleaned reads file names: SRR629651_1_paired.fastq SRR629651_2_paired.fastq
 ## grab all fastq files, cut on the underscore, use only the first of the cuts, sort, use unique put in list
 ls | grep ".fastq" |cut -d "_" -f 1| sort | uniq > list    #should list Example: SRR629651
 
@@ -119,7 +121,7 @@ do
   samtools flagstat   "$i"_sorted.bam   > "$i"_Stats.txt
 
   ### Stringtie is the program that counts the reads that are mapped to each gene, exon, transcript model. 
-  ### The output from StringTie are counts folders in a directory that is ready to bring into the R program Ballgown to 
+  ### The output from StringTie are counts folders in a directory that is ready to bring into the Ballgown program 
   ### Original: This will make transcripts using the reference geneome as a guide for each sorted.bam
   ### eAB options: This will run stringtie once and  ONLY use the Ref annotation for counting readsto genes and exons 
   
