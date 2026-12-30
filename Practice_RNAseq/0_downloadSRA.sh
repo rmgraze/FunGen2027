@@ -5,10 +5,12 @@
 ## 	learn to use the scratch directory
 ## 	learn to define variables
 ## 	download data from NCBI SRA using the SRAtoolkit and the SRA run IDs: https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/
-## 	use FASTQC to evaluate the quality of the data: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
-## Download from SRA: Input Data: NA
-## 			Output: Downloaded read files, R1 and R2 files for each sample if paired-end data (FASTQ)
-## 	After you have this script in your home directory and you have made it executable using  "chmod +x [script name]", 
+## Download from SRA: 
+##  Input Data: NA
+## 	Output: Downloaded read files, R1 and R2 files for each sample if paired-end data (FASTQ)
+## How to run this script:
+## 	After you have modified the variables and have the edited version of the script in your home directory and 
+##  you have made it executable using  "chmod +x [script name]", 
 ## 	then run the script by using "run_script [script name]"
 ## 	suggested paramenters are below to submit this script.
 ## 		queue: class
@@ -40,14 +42,18 @@ cd ${DD}
 
 ##########  Download data files from NCBI: SRA using the Run IDs
   ### from SRA use the SRA tool kit - see NCBI website https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/
-	## this downloads the SRA file and converts to fastq
+	## this downloads the SRA file and converts to fastq using fastq-dump (we cannot use fasterq-dump due to restrictions of the ASC).
 	## -F 	Defline contains only original sequence name.
-	## -I 	Append read id after spot id as 'accession.spot.readid' on defline.
 	## --split-files splits the files into R1 and R2 (forward reads, reverse reads)
 
-## These samples are from Bioproject PRJNA437447. An experiment on Daphnia pulex, 5 samples on ad lib feed, 5 samples on caloric restriction diet
+## These samples are from Bioproject PRJNA437447. An experiment on Daphnia pulex, 5 samples on ad lib feed, 5 samples on caloric restriction diet.
+## The ID with the format SRR followed by a number (e.g. SRR6819014) is the SRA accession number for a specific sequencing run. 
 ## https://www.ncbi.nlm.nih.gov/bioproject?LinkName=sra_bioproject&from_uid=5206312
 ## For class only do the 6 that you are assigned, delete the other 4 from this list
+## fastq-dump will download SRA sequencing data in .fastq format. The -F option keeps the original sequence names and --split-files splits
+## the output into two files, one for each read in a pair (for use with paired-end reads). 
+## Details of available option are nicely summarized here: https://edwardslab.wpengine.com/fastq-dump-options/
+## The official manual can be found here: https://github.com/ncbi/sra-tools/wiki/08.-prefetch-and-fasterq-dump
 
 ## We must run vdb-config to force creation of the default config file, otherwise we will get an error. This is a 'hack'. 
 
