@@ -72,7 +72,7 @@ fastq-dump -F --split-files SRR6819023
 #md5sum ./* > md5sum.txt
 
 ##### Extra ####
-## If you data comes with multiple R1 and R2 files per individual. You can contatenate them together using "cat" before running FASTQC
+## If your data comes with multiple R1 and R2 files per individual. You can contatenate them together using "cat" before running FASTQC
 ## see examples below for one file. You will probably want to use a loop to process through all the files.
 #cat SRR6819014*_R1_*.fastq.gz > SRR6819014_All_R1.fastq.gz
 #cat SRR6819014*_R2_*.fastq.gz > SRR6819014_All_R2.fastq.gz
