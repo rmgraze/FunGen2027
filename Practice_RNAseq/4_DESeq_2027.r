@@ -133,7 +133,7 @@ res
   
 ## You can select the gene to plot by rowname or by numeric index.
   plotCounts(dds, gene="FUN_025750", intgroup="treatment")
-## You can plot the gene with th lowest adjuated P-value
+## You can plot the gene with the lowest adjuated P-value
   plotCounts(dds, gene=which.min(res$padj), intgroup="treatment")
   dds
   
